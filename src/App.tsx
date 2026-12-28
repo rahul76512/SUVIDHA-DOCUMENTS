@@ -332,41 +332,17 @@ export default function App() {
         <div className="absolute inset-0 opacity-5 bg-[linear-gradient(45deg,rgba(119,90,25,0.4)_1px,transparent_1px)] [background-size:16px_16px]" />
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
-            {/* Image Column */}
-            <div className="lg:col-span-5">
-              <div className="relative border-2 border-white/10 rounded-lg p-2.5 bg-white bg-opacity-5 max-w-sm mx-auto shadow-2xl overflow-hidden aspect-4/5">
-                <img
-                  src="/yash_gupta.png"
-                  alt="Advocate Yash Gupta professional legal consulting represent"
-                  onError={(e) => {
-                    const img = e.target as HTMLImageElement;
-                    const cleanSrc = img.src.toLowerCase();
-                    if (cleanSrc.endsWith('/yash_gupta.png')) {
-                      // If local public image is not uploaded yet, try the GitHub URL
-                      img.src = "https://raw.githubusercontent.com/rahul76512/SUVIDHA-DOCUMENTS/718d190909ab13d3bb632bbab4ccabc96d63761f/yash_gupta.png";
-                    } else if (cleanSrc.includes('githubusercontent.com')) {
-                      // If GitHub raw link fails (e.g. repository is private), use stock photo
-                      img.src = "https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&q=80&w=1200";
-                    }
-                  }}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover rounded-sm transition-all duration-300"
-                />
-                
-                <div className="absolute right-4 bottom-4 bg-brand-secondary text-white py-2 px-4 shadow-md rounded-xs pointer-events-none z-10">
-                  <p className="font-serif text-sm font-black text-center">Adv. Yash Gupta</p>
-                  <p className="text-[9px] font-mono text-gray-200 tracking-wider">Bar Registration: Delhi NCT</p>
-                </div>
-              </div>
-            </div>
-
+          <div className="max-w-4xl mx-auto">
             {/* About Narrative Text Column */}
-            <div className="lg:col-span-7 space-y-6 text-left">
-              <span className="text-xs bg-brand-secondary text-white font-mono px-3 py-1 bg-opacity-30 rounded-full uppercase tracking-widest font-bold">
-                Professional Leadership
-              </span>
+            <div className="space-y-6 text-left">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="text-xs bg-brand-secondary text-white font-mono px-3 py-1 bg-opacity-30 rounded-full uppercase tracking-widest font-bold">
+                  Professional Leadership
+                </span>
+                <span className="text-xs font-mono text-gray-300 border border-white/15 bg-white/5 px-3 py-1 rounded-full">
+                  Adv. Yash Gupta · Bar Registration: Delhi NCT
+                </span>
+              </div>
               
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
                 About Advocate Yash Gupta & Suvidha Legal Services
@@ -401,7 +377,6 @@ export default function App() {
                 <span>We guarantee zero intermediary fees. Citizens receive transparent receipts for all stamp papers and statutory application filing processes.</span>
               </div>
             </div>
-
           </div>
         </div>
       </section>
